@@ -1,0 +1,66 @@
+/**
+ * Represents a single cell on the 2048 board.
+ * A tile holds a numeric value (0 means the cell is empty)
+ * and a flag that marks whether it has already merged
+ * during the current move, so it cannot merge twice in one move.
+ * The board creates 16 tiles once and reuses them by changing their values.
+ */
+
+class Tile {
+    field int value;
+    field boolean merged;
+
+
+    /** Constructs a new empty tile that has not merged. */
+    constructor Tile new(){
+        let value = 0;
+        let merged = false;
+        return this;
+    }
+
+    /** Returns the tile's current value (0 if empty). */
+    method int getValue(){
+        return value;
+    }
+
+    /** Sets the tile's value to newValue. */
+    method void setValue(int newValue){
+        let value = newValue;
+        return;
+    }
+
+    /** Returns true if the tile is empty (its value is 0). */
+    method boolean isEmpty(){
+        return value = 0;
+    }
+
+    /** Returns true if the tile has already merged during the current move. */
+    method boolean isMerged(){
+        return merged;
+    }
+
+    /**
+     * Sets the merged flag.
+     * Set to true when the tile merges, and reset to false at the start of each move.
+     */
+    method void setMerged(boolean newMerged){
+        let merged = newMerged;
+        return;
+    }
+
+    /**
+     * Doubles the tile's value, as happens when two equal tiles merge.
+     * Returns the new value, which the board adds to the score.
+     */
+    method int doubleValue(){
+        let value = value * 2;
+        return value;
+    }
+
+    /** Frees the memory used by this tile. */
+    method void dispose(){
+        do Memory.deAlloc(this);
+        return;
+    }
+
+}

@@ -1,0 +1,46 @@
+/**
+ * A simple pseudo-random number generator (Linear Congruential Generator).
+ * Each call computes the next number in the sequence:
+ *     seed = (A * seed) + C   (16-bit overflow acts as "mod 65536")
+ * The Jack OS has no random function, so the game uses this class.
+ * Different seeds produce different sequences.
+ */
+class Random{
+    field int seed;
+
+    /** Constructs a new generator that starts from initSeed. */
+    constructor Random init(int initSeed){
+        let seed = initSeed;
+        return this;
+    }
+
+    /**
+     * Advances the sequence and returns a non-negative number
+     * between 0 and 32767.
+     */
+    method int next(){
+        let seed = (seed * 25173) + 13849;
+        return seed & 32767;
+    }
+
+    /**
+     * Returns a random number between 0 and n-1 (n must be positive).
+     * Splits the range 0..32767 into n equal buckets and returns
+     * the bucket that next() fell into. This uses the high bits,
+     * which are more random than the low bits.
+     */
+    method int randomInt(int n){
+        var int randomNum, bucket;
+        let randomNum = next();
+        let bucket = (32767 / n) + 1;
+        return randomNum / bucket;
+    }
+
+    /** Frees the memory used by this generator. */
+    method void dispose(){
+        do Memory.deAlloc(this);
+        return;
+    }
+
+
+}
