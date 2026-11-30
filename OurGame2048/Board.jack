@@ -1,0 +1,87 @@
+class Board{
+    field int size;
+    field Array grid;
+    field Array prev_grid;
+    field int score;
+    field int prev_score;
+    field boolean can_undo;
+    field boolean has_won;
+    field Random rng;
+
+    constructor Board new (int board_size){
+        var int i;
+        let size = board_size;
+        let tile_grid = Array.new(size * size);
+        let prev_grid = Array.new(size * size);
+        let score = 0;
+        let prev_score = 0;
+        let can_undo = false;
+        let has_won = false;
+
+        let i = 0;
+        while (i < (size * size)){
+            let grid[i] = 0;
+            let prev_grid[i] = 0;
+            let i = i + 1;
+        }
+        return this;
+    }
+
+    method void dispose(){
+        do grid.dispose();
+        do prev_grid.dispose();
+        do Memory.deAlloc(this);
+        return;
+    }
+    method Tile getCell(int r, int c){
+        Tile tile;
+        let tile = grid[(size * r) + c];
+        return tile.getValue();
+    }
+    method int getScore(){
+        return score;
+    }
+    method int getSize(){
+        return size;
+    }
+    method boolean isWin(){
+        return has_won;
+    }
+    method boolean canUndo(){
+        return can_undo;
+    }
+    method void saveBackup() {
+        var int i, total_cells;
+        let total_cells = size * size;
+        let prev_score = score;
+        let i = 0;
+        while (i < total_cells) {
+            let prev_grid[i] = tile_grid[i];
+            let i = i + 1;
+        }
+        return;
+    }
+
+    method void setCell(int r, int c, int val){
+        Tile tile;
+        let tile = grid((size * r) + c);
+        tile.setValue(val);
+    }
+    method boolean Undo(){
+        var int i;
+        if (can_undo){
+            let i = 0;
+            let score = prev_score;
+            while (i < size * size){
+                let grid[i] = prev_grid[i];
+            }
+            let can_undo = false;
+            return true;
+        }
+        else{
+            return false;
+        }
+    }
+
+    
+}
