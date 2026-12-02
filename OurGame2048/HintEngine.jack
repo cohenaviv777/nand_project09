@@ -1,0 +1,95 @@
+class HintEngine {
+    function int evaluate(Board board) {
+        var int r, c, size, val, neighborVal;
+        var int emptyCount, maxVal, minVal, smoothPenalty, cornerBonus, total;
+        var Tile tile, neighbor;
+
+        let size = board.getSize();
+        let emptyCount = 0;
+        let maxVal = 0;
+        let minVal = 32767;
+        let smoothPenalty = 0;
+        let r = 0;
+
+        while (r < size) {
+            let c = 0;
+            while (c < size) {
+                let tile = board.getCell(r, c);
+                let val = tile.getValue();
+                if (val = 0) {
+                    let emptyCount = emptyCount + 1;
+                }
+                else {
+                    let maxVal = Math.max(maxVal, val);
+                    let minVal = Math.min(minVal, val);
+
+                    if (c < (size - 1)) {
+                        let neighbor = board.getCell(r, c + 1);
+                        let neighborVal = neighbor.getValue();
+                        if (neighborVal > 0) {
+                            let smoothPenalty = smoothPenalty + Math.abs(val - neighborVal);
+                        }
+                    }
+                    if (r < (size - 1)) {
+                        let neighbor = board.getCell(r + 1, c);
+                        let neighborVal = neighbor.getValue();
+                        if (neighborVal > 0) {
+                            let smoothPenalty = smoothPenalty + Math.abs(val - neighborVal);
+                        }
+                    }
+                }
+                let c = c + 1;
+            }
+            let r = r + 1;
+        }
+
+        let cornerBonus = 0;
+        let tile = board.getCell(0, 0);
+        if (tile.getValue() = maxVal) {
+            let cornerBonus = 80;
+        }
+        else {
+            let tile = board.getCell(0, size - 1);
+            if (tile.getValue() = maxVal) { let cornerBonus = 50; }
+            let tile = board.getCell(size - 1, 0);
+            if (tile.getValue() = maxVal) { let cornerBonus = 50; }
+            let tile = board.getCell(size - 1, size - 1);
+            if (tile.getValue() = maxVal) { let cornerBonus = 50; }
+        }
+
+        if (minVal = 32767) {
+            let minVal = 0;
+        }
+
+        let total = (emptyCount * 25) + cornerBonus + (Math.sqrt(maxVal) * 2) - (smoothPenalty / 8) - (minVal / 4);
+        return total;
+    }
+
+    function int suggestMove(Board board) {
+        var int dir, bestDir, bestScore, score;
+        var Board sim;
+        var boolean moved, hasBest;
+
+        let bestDir = -1;
+        let bestScore = -32000;
+        let hasBest = false;
+        let dir = 0;
+
+        while (dir < 4) {
+            let sim = board.clone();
+            let moved = sim.move(dir);
+            if (moved) {
+                let score = HintEngine.evaluate(sim);
+                if ((~hasBest) | (score > bestScore)) {
+                    let bestScore = score;
+                    let bestDir = dir;
+                    let hasBest = true;
+                }
+            }
+            do sim.dispose();
+            let dir = dir + 1;
+        }
+
+        return bestDir;
+    }
+}

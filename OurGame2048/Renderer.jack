@@ -4,15 +4,37 @@ class Renderer {
     field int boardY;
     field int cellW;
     field int cellH;
+    field String strReady;
+    field String strUsed;
+    field String strUp;
+    field String strDown;
+    field String strLeft;
+    field String strRight;
+    field String strNone;
+
     constructor Renderer new(int boardSize) {
         let size = boardSize;
         let boardX = 16;
         let boardY = 11;
         let cellW = 64;
         let cellH = 55;
+        let strReady = "READY";
+        let strUsed = "USED ";
+        let strUp = "UP   ";
+        let strDown = "DOWN ";
+        let strLeft = "LEFT ";
+        let strRight = "RIGHT";
+        let strNone = "NONE ";
         return this;
     }
     method void dispose() {
+        do strReady.dispose();
+        do strUsed.dispose();
+        do strUp.dispose();
+        do strDown.dispose();
+        do strLeft.dispose();
+        do strRight.dispose();
+        do strNone.dispose();
         do Memory.deAlloc(this);
         return;
     }
@@ -94,33 +116,64 @@ class Renderer {
         do Output.printString("Score:");
         do Output.moveCursor(7, 38);
         do Output.printString("Undo:");
+        do Output.moveCursor(9, 38);
+        do Output.printString("Hint:");
 
-        do Output.moveCursor(11, 38);
+        do Output.moveCursor(12, 38);
         do Output.printString("Controls:");
-        do Output.moveCursor(13, 38);
-        do Output.printString("Arrows : Move");
         do Output.moveCursor(14, 38);
-        do Output.printString("U      : Undo");
+        do Output.printString("Arrows : Move");
         do Output.moveCursor(15, 38);
-        do Output.printString("R      : Restart");
+        do Output.printString("U      : Undo");
         do Output.moveCursor(16, 38);
-        do Output.printString("Q      : Quit");
+        do Output.printString("H      : Hint");
+        do Output.moveCursor(17, 38);
+        do Output.printString("P      : Help");
+        do Output.moveCursor(18, 38);
+        do Output.printString("W      : Instant Win");
+        do Output.moveCursor(19, 38);
+        do Output.printString("R      : Restart");
+        do Output.moveCursor(20, 38);
+        do Output.printString("Q      : Menu");
+        return;
+    }
+
+    method void printSpaces(int n) {
+        var int i;
+        let i = 0;
+        while (i < n) {
+            do Output.printChar(32);
+            let i = i + 1;
+        }
         return;
     }
 
     method void updateHud(Board board) {
         do Output.moveCursor(5, 45);
-        do Output.printString("        ");
+        do printSpaces(8);
         do Output.moveCursor(5, 45);
         do Output.printInt(board.getScore());
 
         do Output.moveCursor(7, 45);
         if (board.canUndo()) {
-            do Output.printString("READY");
+            do Output.printString(strReady);
         }
         else {
-            do Output.printString("USED ");
+            do Output.printString(strUsed);
         }
+
+        do Output.moveCursor(9, 45);
+        do printSpaces(5);
+        return;
+    }
+
+    method void showHint(int dir) {
+        do Output.moveCursor(9, 45);
+        if (dir = 0) { do Output.printString(strUp); return; }
+        if (dir = 1) { do Output.printString(strDown); return; }
+        if (dir = 2) { do Output.printString(strLeft); return; }
+        if (dir = 3) { do Output.printString(strRight); return; }
+        do Output.printString(strNone);
         return;
     }
 
@@ -136,16 +189,22 @@ class Renderer {
     method void drawStartScreen() {
         do Screen.clearScreen();
         do Screen.setColor(true);
-        do Screen.drawRectangle(110, 50, 402, 200);
+        do Screen.drawRectangle(100, 36, 412, 214);
         do Screen.setColor(false);
-        do Screen.drawRectangle(114, 54, 398, 196);
+        do Screen.drawRectangle(104, 40, 408, 210);
 
-        do Output.moveCursor(7, 29);
+        do Output.moveCursor(5, 29);
         do Output.printString("2048");
-        do Output.moveCursor(10, 19);
+        do Output.moveCursor(7, 18);
         do Output.printString("Join tiles to reach 2048!");
-        do Output.moveCursor(13, 18);
-        do Output.printString("Press any key to start...");
+        do Output.moveCursor(10, 20);
+        do Output.printString("[1] New Game (Random)");
+        do Output.moveCursor(12, 20);
+        do Output.printString("[2] Custom Seed Game");
+        do Output.moveCursor(14, 20);
+        do Output.printString("[L] Leaderboard");
+        do Output.moveCursor(16, 20);
+        do Output.printString("[Q] Quit");
         return;
     }
 
@@ -162,7 +221,7 @@ class Renderer {
         do Output.moveCursor(9, 23);
         do Output.printString("YOU REACHED 2048!");
         do Output.moveCursor(12, 18);
-        do Output.printString("C:Continue  R:Restart  Q:Quit");
+        do Output.printString("C:Continue  R:Restart  Q:Menu");
         return;
     }
 
@@ -178,7 +237,7 @@ class Renderer {
         do Output.printString("Score: ");
         do Output.printInt(finalScore);
         do Output.moveCursor(13, 21);
-        do Output.printString("R: Restart   Q: Quit");
+        do Output.printString("R: Restart   Q: Menu");
         return;
     }
 }

@@ -1,0 +1,201 @@
+class Leaderboard {
+    static int gamesPlayed;
+    field int capacity;
+    field int count;
+    field Array names;
+    field Array scores;
+
+    constructor Leaderboard new() {
+        var int i;
+        let capacity = 5;
+        let count = 0;
+        let gamesPlayed = 0;
+        let names = Array.new(capacity);
+        let scores = Array.new(capacity);
+        let i = 0;
+        while (i < capacity) {
+            let names[i] = null;
+            let scores[i] = 0;
+            let i = i + 1;
+        }
+        return this;
+    }
+
+    method void dispose() {
+        var int i;
+        var String s;
+        let i = 0;
+        while (i < count) {
+            let s = names[i];
+            if (~(s = null)) {
+                do s.dispose();
+            }
+            let i = i + 1;
+        }
+        do names.dispose();
+        do scores.dispose();
+        do Memory.deAlloc(this);
+        return;
+    }
+
+    method boolean qualifies(int score) {
+        if (score < 1) {
+            return false;
+        }
+        if (count < capacity) {
+            return true;
+        }
+        return score > scores[capacity - 1];
+    }
+
+    method String normalizeName(String raw) {
+        var String clean;
+        var int i, len;
+        var char ch;
+
+        let clean = String.new(10);
+        let len = raw.length();
+        let i = 0;
+
+        while ((i < len) & (clean.length() < 8)) {
+            let ch = raw.charAt(i);
+            if ((ch > 96) & (ch < 123)) {
+                let ch = ch - 32;
+            }
+            if (~((ch = 32) & (clean.length() = 0))) {
+                do clean.appendChar(ch);
+            }
+            let i = i + 1;
+        }
+
+        while ((clean.length() > 0) & (clean.charAt(clean.length() - 1) = 32)) {
+            do clean.eraseLastChar();
+        }
+
+        if (clean.length() = 0) {
+            do clean.appendChar(80);
+            do clean.appendChar(76);
+            do clean.appendChar(65);
+            do clean.appendChar(89);
+            do clean.appendChar(69);
+            do clean.appendChar(82);
+        }
+
+        return clean;
+    }
+
+    method void insertEntry(String name, int score) {
+        var int pos, j;
+        var String dropped;
+
+        let pos = count;
+        if (count = capacity) {
+            let dropped = names[capacity - 1];
+            if (~(dropped = null)) {
+                do dropped.dispose();
+            }
+            let pos = capacity - 1;
+        }
+        else {
+            let count = count + 1;
+        }
+
+        let j = pos;
+        while ((j > 0) & (scores[j - 1] < score)) {
+            let names[j] = names[j - 1];
+            let scores[j] = scores[j - 1];
+            let j = j - 1;
+        }
+        let names[j] = name;
+        let scores[j] = score;
+        return;
+    }
+
+    method void recordScore(int score) {
+        var String raw, clean;
+        let gamesPlayed = gamesPlayed + 1;
+
+        if (~(qualifies(score))) {
+            return;
+        }
+
+        do Screen.clearScreen();
+        do Screen.setColor(true);
+        do Screen.drawRectangle(110, 60, 402, 185);
+        do Screen.setColor(false);
+        do Screen.drawRectangle(114, 64, 398, 181);
+
+        do Output.moveCursor(7, 23);
+        do Output.printString("NEW HIGH SCORE!");
+        do Output.moveCursor(9, 25);
+        do Output.printString("Score: ");
+        do Output.printInt(score);
+        do Output.moveCursor(11, 18);
+        do Output.printString("Type name & press ENTER");
+
+        do Output.moveCursor(13, 18);
+        let raw = Keyboard.readLine("Enter name: ");
+        let clean = normalizeName(raw);
+        do raw.dispose();
+
+        do insertEntry(clean, score);
+        return;
+    }
+
+    method void show() {
+        var int i, pad;
+        var String nameStr, numStr;
+
+        do Screen.clearScreen();
+        do Output.moveCursor(2, 21);
+        do Output.printString("=== LEADERBOARD ===");
+        do Output.println();
+        do Output.println();
+
+        if (count = 0) {
+            do Output.moveCursor(6, 20);
+            do Output.printString("No scores recorded yet.");
+        }
+        else {
+            let numStr = String.new(8);
+            let i = 0;
+            while (i < count) {
+                let nameStr = names[i];
+                do Output.moveCursor(6 + (i * 2), 18);
+                do Output.printInt(i + 1);
+                do Output.printChar(46);
+                do Output.printChar(32);
+                do Output.printString(nameStr);
+
+                let pad = 12 - nameStr.length();
+                while (pad > 0) {
+                    do Output.printChar(32);
+                    let pad = pad - 1;
+                }
+
+                do numStr.setInt(scores[i]);
+                do Output.printString(numStr);
+                do Output.println();
+                let i = i + 1;
+            }
+            do numStr.dispose();
+        }
+
+        do Output.moveCursor(18, 20);
+        do Output.printString("Games played: ");
+        do Output.printInt(gamesPlayed);
+        do Output.moveCursor(20, 18);
+        do Output.printString("Press any key to continue...");
+
+        while (~(Keyboard.keyPressed() = 0)) {
+            do Sys.wait(10);
+        }
+        while (Keyboard.keyPressed() = 0) {
+            do Sys.wait(15);
+        }
+        while (~(Keyboard.keyPressed() = 0)) {
+            do Sys.wait(10);
+        }
+        return;
+    }
+}

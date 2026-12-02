@@ -7,13 +7,24 @@ class Board{
     field boolean can_undo;
     field boolean has_won;
     field Random rng;
+    field Array temp_line;
+    field Array temp_vals;
+    field Array temp_old_vals;
+    field Array temp_empty;
 
 
     constructor Board new (int board_size, int seed){
         var int i;
+        if (board_size < 2) {
+            do Sys.error(1);
+        }
         let size = board_size;
         let grid = Array.new(size * size);
         let prev_grid = Array.new(size * size);
+        let temp_line = Array.new(size);
+        let temp_vals = Array.new(size + 1);
+        let temp_old_vals = Array.new(size * size);
+        let temp_empty = Array.new(size * size);
         let score = 0;
         let prev_score = 0;
         let can_undo = false;
@@ -45,6 +56,10 @@ class Board{
         do rng.dispose();
         do grid.dispose();
         do prev_grid.dispose();
+        do temp_line.dispose();
+        do temp_vals.dispose();
+        do temp_old_vals.dispose();
+        do temp_empty.dispose();
         do Memory.deAlloc(this);
         return;
     }
@@ -57,6 +72,22 @@ class Board{
         var Tile tile;
         let tile = prev_grid[(size * r) + c];
         return tile;
+    }
+    method Board clone() {
+        var Board copy;
+        var int i, total_cells;
+        var Tile src, dst;
+        let copy = Board.new(size, 1);
+        let total_cells = size * size;
+        let i = 0;
+        while (i < total_cells) {
+            let src = grid[i];
+            let dst = copy.getCell(i / size, i - ((i / size) * size));
+            do dst.setValue(src.getValue());
+            do dst.setMerged(src.isMerged());
+            let i = i + 1;
+        }
+        return copy;
     }
     method int getScore(){
         return score;
@@ -112,18 +143,16 @@ class Board{
     }
 
     method void spawnTile(){
-        var Array empty_indices;
-            var int i, total_cells, empty_count, pick, chance;
+        var int i, total_cells, empty_count, pick, chance;
         var Tile tile;
         let total_cells = size * size;
-        let empty_indices = Array.new(total_cells);
         let empty_count = 0;
         let i = 0;
 
         while (i < total_cells) {
             let tile = grid[i];
             if (tile.isEmpty()) {
-                let empty_indices[empty_count] = i;
+                let temp_empty[empty_count] = i;
                 let empty_count = empty_count + 1;
             }
             let i = i + 1;
@@ -131,7 +160,7 @@ class Board{
 
         if (empty_count > 0) {
             let pick = rng.randomInt(empty_count);
-            let tile = grid[empty_indices[pick]];
+            let tile = grid[temp_empty[pick]];
             let chance = rng.randomInt(10);
             if (chance = 0) {
                 do tile.setValue(4);
@@ -140,7 +169,6 @@ class Board{
                 do tile.setValue(2);
             }
         }
-        do empty_indices.dispose();
         return;
     }
     method boolean canMove() {
@@ -180,23 +208,21 @@ class Board{
 
 
     method boolean slideLine(Array line) {
-        var Array vals;
         var int i, count, read, write, oldVal, newVal;
         var boolean moved;
         var Tile tile;
 
-        let vals = Array.new(size + 1);
         let count = 0;
         let i = 0;
         while (i < size) {
             let tile = line[i];
             if (~(tile.isEmpty())) {
-                let vals[count] = tile.getValue();
+                let temp_vals[count] = tile.getValue();
                 let count = count + 1;
             }
             let i = i + 1;
         }
-        let vals[count] = 0;
+        let temp_vals[count] = 0;
 
         let moved = false;
         let read = 0;
@@ -204,8 +230,8 @@ class Board{
         while (read < count) {
             let tile = line[write];
             let oldVal = tile.getValue();
-            if ((read < (count - 1)) & (vals[read] = vals[read + 1])) {
-                do tile.setValue(vals[read]);
+            if ((read < (count - 1)) & (temp_vals[read] = temp_vals[read + 1])) {
+                do tile.setValue(temp_vals[read]);
                 let newVal = tile.doubleValue();
                 do tile.setMerged(true);
                 let score = score + newVal;
@@ -213,14 +239,14 @@ class Board{
                 let read = read + 2;
             }
             else {
-                let newVal = vals[read];
+                let newVal = temp_vals[read];
                 do tile.setValue(newVal);
                 let read = read + 1;
             }
             if (~(newVal = oldVal)) { let moved = true; }
             let write = write + 1;
         }
-         while (write < size) {
+        while (write < size) {
             let tile = line[write];
             if (~(tile.isEmpty())) {
                 do tile.setValue(0);
@@ -228,40 +254,36 @@ class Board{
             }
             let write = write + 1;
         }
-        do vals.dispose();
         return moved;
     }
 
     method boolean move(int dir) {
-        var Array line, old_vals;
         var int i, j, old_score;
         var boolean moved, lineMoved;
         var Tile tile, prev_tile;
 
-        let old_vals = Array.new(size * size);
         let old_score = score;
         let i = 0;
         while (i < (size * size)) {
             let tile = grid[i];
-            let old_vals[i] = tile.getValue();
+            let temp_old_vals[i] = tile.getValue();
             do tile.setMerged(false);
             let i = i + 1;
         }
 
-        let line = Array.new(size);
         let moved = false;
         let i = 0;
 
-                while (i < size) {
+        while (i < size) {
             let j = 0;
             while (j < size) {
-                if (dir = 0) { let line[j] = getCell(j, i); }
-                if (dir = 1) { let line[j] = getCell((size - 1) - j, i); }
-                if (dir = 2) { let line[j] = getCell(i, j); }
-                if (dir = 3) { let line[j] = getCell(i, (size - 1) - j); }
+                if (dir = 0) { let temp_line[j] = getCell(j, i); }
+                if (dir = 1) { let temp_line[j] = getCell((size - 1) - j, i); }
+                if (dir = 2) { let temp_line[j] = getCell(i, j); }
+                if (dir = 3) { let temp_line[j] = getCell(i, (size - 1) - j); }
                 let j = j + 1;
             }
-            let lineMoved = slideLine(line);
+            let lineMoved = slideLine(temp_line);
             if (lineMoved) {
                 let moved = true;
             }
@@ -272,16 +294,13 @@ class Board{
             let i = 0;
             while (i < (size * size)) {
                 let prev_tile = prev_grid[i];
-                do prev_tile.setValue(old_vals[i]);
+                do prev_tile.setValue(temp_old_vals[i]);
                 let i = i + 1;
             }
             let can_undo = true;
             do spawnTile();
         }
 
-        do line.dispose();
-        do old_vals.dispose();
         return moved;
-
     }
 }

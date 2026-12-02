@@ -4,6 +4,10 @@ class Main {
         let game = GameController.new();
         do game.run();
         do game.dispose();
+        do Screen.clearScreen();
+        do Output.moveCursor(10, 20);
+        do Output.printString("Thanks for playing 2048!");
+        do Sys.halt();
         return;
     }
 }
