@@ -1,0 +1,487 @@
+class TileSprites {
+    function void drawValue(int offset, int val) {
+        if (val = 2) { do TileSprites.draw2(offset); return; }
+        if (val = 4) { do TileSprites.draw4(offset); return; }
+        if (val = 8) { do TileSprites.draw8(offset); return; }
+        if (val = 16) { do TileSprites.draw16(offset); return; }
+        if (val = 32) { do TileSprites.draw32(offset); return; }
+        if (val = 64) { do TileSprites.draw64(offset); return; }
+        if (val = 128) { do TileSprites.draw128(offset); return; }
+        if (val = 256) { do TileSprites.draw256(offset); return; }
+        if (val = 512) { do TileSprites.draw512(offset); return; }
+        if (val = 1024) { do TileSprites.draw1024(offset); return; }
+        if (val = 2048) { do TileSprites.draw2048(offset); return; }
+        return;
+    }
+
+    function void draw2(int offset) {
+        var int memAddress;
+        let memAddress = 16384 + offset;
+        do Memory.poke(memAddress + 288, -8192);
+        do Memory.poke(memAddress + 289, 7);
+        do Memory.poke(memAddress + 320, -8192);
+        do Memory.poke(memAddress + 321, 7);
+        do Memory.poke(memAddress + 352, 6144);
+        do Memory.poke(memAddress + 353, 24);
+        do Memory.poke(memAddress + 384, 6144);
+        do Memory.poke(memAddress + 385, 24);
+        do Memory.poke(memAddress + 417, 24);
+        do Memory.poke(memAddress + 449, 24);
+        do Memory.poke(memAddress + 480, ~32767);
+        do Memory.poke(memAddress + 481, 7);
+        do Memory.poke(memAddress + 512, ~32767);
+        do Memory.poke(memAddress + 513, 7);
+        do Memory.poke(memAddress + 544, 24576);
+        do Memory.poke(memAddress + 576, 24576);
+        do Memory.poke(memAddress + 608, 6144);
+        do Memory.poke(memAddress + 640, 6144);
+        do Memory.poke(memAddress + 672, -2048);
+        do Memory.poke(memAddress + 673, 31);
+        do Memory.poke(memAddress + 704, -2048);
+        do Memory.poke(memAddress + 705, 31);
+        return;
+    }
+
+    function void draw4(int offset) {
+        var int memAddress;
+        let memAddress = 16384 + offset;
+        do Memory.poke(memAddress + 289, 6);
+        do Memory.poke(memAddress + 321, 6);
+        do Memory.poke(memAddress + 352, ~32767);
+        do Memory.poke(memAddress + 353, 7);
+        do Memory.poke(memAddress + 384, ~32767);
+        do Memory.poke(memAddress + 385, 7);
+        do Memory.poke(memAddress + 416, 24576);
+        do Memory.poke(memAddress + 417, 6);
+        do Memory.poke(memAddress + 448, 24576);
+        do Memory.poke(memAddress + 449, 6);
+        do Memory.poke(memAddress + 480, 6144);
+        do Memory.poke(memAddress + 481, 6);
+        do Memory.poke(memAddress + 512, 6144);
+        do Memory.poke(memAddress + 513, 6);
+        do Memory.poke(memAddress + 544, -2048);
+        do Memory.poke(memAddress + 545, 31);
+        do Memory.poke(memAddress + 576, -2048);
+        do Memory.poke(memAddress + 577, 31);
+        do Memory.poke(memAddress + 609, 6);
+        do Memory.poke(memAddress + 641, 6);
+        do Memory.poke(memAddress + 673, 6);
+        do Memory.poke(memAddress + 705, 6);
+        return;
+    }
+
+    function void draw8(int offset) {
+        var int memAddress;
+        let memAddress = 16384 + offset;
+        do Memory.poke(memAddress + 288, -8192);
+        do Memory.poke(memAddress + 289, 7);
+        do Memory.poke(memAddress + 320, -8192);
+        do Memory.poke(memAddress + 321, 7);
+        do Memory.poke(memAddress + 352, 6144);
+        do Memory.poke(memAddress + 353, 24);
+        do Memory.poke(memAddress + 384, 6144);
+        do Memory.poke(memAddress + 385, 24);
+        do Memory.poke(memAddress + 416, 6144);
+        do Memory.poke(memAddress + 417, 24);
+        do Memory.poke(memAddress + 448, 6144);
+        do Memory.poke(memAddress + 449, 24);
+        do Memory.poke(memAddress + 480, -8192);
+        do Memory.poke(memAddress + 481, 7);
+        do Memory.poke(memAddress + 512, -8192);
+        do Memory.poke(memAddress + 513, 7);
+        do Memory.poke(memAddress + 544, 6144);
+        do Memory.poke(memAddress + 545, 24);
+        do Memory.poke(memAddress + 576, 6144);
+        do Memory.poke(memAddress + 577, 24);
+        do Memory.poke(memAddress + 608, 6144);
+        do Memory.poke(memAddress + 609, 24);
+        do Memory.poke(memAddress + 640, 6144);
+        do Memory.poke(memAddress + 641, 24);
+        do Memory.poke(memAddress + 672, -8192);
+        do Memory.poke(memAddress + 673, 7);
+        do Memory.poke(memAddress + 704, -8192);
+        do Memory.poke(memAddress + 705, 7);
+        return;
+    }
+
+    function void draw16(int offset) {
+        var int memAddress;
+        let memAddress = 16384 + offset;
+        do Memory.poke(memAddress + 288, 1536);
+        do Memory.poke(memAddress + 289, 504);
+        do Memory.poke(memAddress + 320, 1536);
+        do Memory.poke(memAddress + 321, 504);
+        do Memory.poke(memAddress + 352, 1920);
+        do Memory.poke(memAddress + 353, 6);
+        do Memory.poke(memAddress + 384, 1920);
+        do Memory.poke(memAddress + 385, 6);
+        do Memory.poke(memAddress + 416, 1536);
+        do Memory.poke(memAddress + 417, 6);
+        do Memory.poke(memAddress + 448, 1536);
+        do Memory.poke(memAddress + 449, 6);
+        do Memory.poke(memAddress + 480, 1536);
+        do Memory.poke(memAddress + 481, 510);
+        do Memory.poke(memAddress + 512, 1536);
+        do Memory.poke(memAddress + 513, 510);
+        do Memory.poke(memAddress + 544, 1536);
+        do Memory.poke(memAddress + 545, 1542);
+        do Memory.poke(memAddress + 576, 1536);
+        do Memory.poke(memAddress + 577, 1542);
+        do Memory.poke(memAddress + 608, 1536);
+        do Memory.poke(memAddress + 609, 1542);
+        do Memory.poke(memAddress + 640, 1536);
+        do Memory.poke(memAddress + 641, 1542);
+        do Memory.poke(memAddress + 672, 8064);
+        do Memory.poke(memAddress + 673, 504);
+        do Memory.poke(memAddress + 704, 8064);
+        do Memory.poke(memAddress + 705, 504);
+        return;
+    }
+
+    function void draw32(int offset) {
+        var int memAddress;
+        let memAddress = 16384 + offset;
+        do Memory.poke(memAddress + 288, 8160);
+        do Memory.poke(memAddress + 289, 504);
+        do Memory.poke(memAddress + 320, 8160);
+        do Memory.poke(memAddress + 321, 504);
+        do Memory.poke(memAddress + 352, 24576);
+        do Memory.poke(memAddress + 353, 1542);
+        do Memory.poke(memAddress + 384, 24576);
+        do Memory.poke(memAddress + 385, 1542);
+        do Memory.poke(memAddress + 416, 24576);
+        do Memory.poke(memAddress + 417, 1536);
+        do Memory.poke(memAddress + 448, 24576);
+        do Memory.poke(memAddress + 449, 1536);
+        do Memory.poke(memAddress + 480, 8064);
+        do Memory.poke(memAddress + 481, 480);
+        do Memory.poke(memAddress + 512, 8064);
+        do Memory.poke(memAddress + 513, 480);
+        do Memory.poke(memAddress + 544, 24576);
+        do Memory.poke(memAddress + 545, 24);
+        do Memory.poke(memAddress + 576, 24576);
+        do Memory.poke(memAddress + 577, 24);
+        do Memory.poke(memAddress + 608, 24576);
+        do Memory.poke(memAddress + 609, 6);
+        do Memory.poke(memAddress + 640, 24576);
+        do Memory.poke(memAddress + 641, 6);
+        do Memory.poke(memAddress + 672, 8160);
+        do Memory.poke(memAddress + 673, 2046);
+        do Memory.poke(memAddress + 704, 8160);
+        do Memory.poke(memAddress + 705, 2046);
+        return;
+    }
+
+    function void draw64(int offset) {
+        var int memAddress;
+        let memAddress = 16384 + offset;
+        do Memory.poke(memAddress + 288, 8064);
+        do Memory.poke(memAddress + 289, 384);
+        do Memory.poke(memAddress + 320, 8064);
+        do Memory.poke(memAddress + 321, 384);
+        do Memory.poke(memAddress + 352, 96);
+        do Memory.poke(memAddress + 353, 480);
+        do Memory.poke(memAddress + 384, 96);
+        do Memory.poke(memAddress + 385, 480);
+        do Memory.poke(memAddress + 416, 96);
+        do Memory.poke(memAddress + 417, 408);
+        do Memory.poke(memAddress + 448, 96);
+        do Memory.poke(memAddress + 449, 408);
+        do Memory.poke(memAddress + 480, 8160);
+        do Memory.poke(memAddress + 481, 390);
+        do Memory.poke(memAddress + 512, 8160);
+        do Memory.poke(memAddress + 513, 390);
+        do Memory.poke(memAddress + 544, 24672);
+        do Memory.poke(memAddress + 545, 2046);
+        do Memory.poke(memAddress + 576, 24672);
+        do Memory.poke(memAddress + 577, 2046);
+        do Memory.poke(memAddress + 608, 24672);
+        do Memory.poke(memAddress + 609, 384);
+        do Memory.poke(memAddress + 640, 24672);
+        do Memory.poke(memAddress + 641, 384);
+        do Memory.poke(memAddress + 672, 8064);
+        do Memory.poke(memAddress + 673, 384);
+        do Memory.poke(memAddress + 704, 8064);
+        do Memory.poke(memAddress + 705, 384);
+        return;
+    }
+
+    function void draw128(int offset) {
+        var int memAddress;
+        let memAddress = 16384 + offset;
+        do Memory.poke(memAddress + 288, -16128);
+        do Memory.poke(memAddress + 289, 225);
+        do Memory.poke(memAddress + 320, -16128);
+        do Memory.poke(memAddress + 321, 225);
+        do Memory.poke(memAddress + 352, 8576);
+        do Memory.poke(memAddress + 353, 274);
+        do Memory.poke(memAddress + 384, 8576);
+        do Memory.poke(memAddress + 385, 274);
+        do Memory.poke(memAddress + 416, 256);
+        do Memory.poke(memAddress + 417, 274);
+        do Memory.poke(memAddress + 448, 256);
+        do Memory.poke(memAddress + 449, 274);
+        do Memory.poke(memAddress + 480, -32512);
+        do Memory.poke(memAddress + 481, 225);
+        do Memory.poke(memAddress + 512, -32512);
+        do Memory.poke(memAddress + 513, 225);
+        do Memory.poke(memAddress + 544, 16640);
+        do Memory.poke(memAddress + 545, 272);
+        do Memory.poke(memAddress + 576, 16640);
+        do Memory.poke(memAddress + 577, 272);
+        do Memory.poke(memAddress + 608, 8448);
+        do Memory.poke(memAddress + 609, 272);
+        do Memory.poke(memAddress + 640, 8448);
+        do Memory.poke(memAddress + 641, 272);
+        do Memory.poke(memAddress + 672, -7296);
+        do Memory.poke(memAddress + 673, 227);
+        do Memory.poke(memAddress + 704, -7296);
+        do Memory.poke(memAddress + 705, 227);
+        return;
+    }
+
+    function void draw256(int offset) {
+        var int memAddress;
+        let memAddress = 16384 + offset;
+        do Memory.poke(memAddress + 288, -7296);
+        do Memory.poke(memAddress + 289, 227);
+        do Memory.poke(memAddress + 320, -7296);
+        do Memory.poke(memAddress + 321, 227);
+        do Memory.poke(memAddress + 352, 9280);
+        do Memory.poke(memAddress + 353, 16);
+        do Memory.poke(memAddress + 384, 9280);
+        do Memory.poke(memAddress + 385, 16);
+        do Memory.poke(memAddress + 416, -7168);
+        do Memory.poke(memAddress + 417, 17);
+        do Memory.poke(memAddress + 448, -7168);
+        do Memory.poke(memAddress + 449, 17);
+        do Memory.poke(memAddress + 480, 768);
+        do Memory.poke(memAddress + 481, 242);
+        do Memory.poke(memAddress + 512, 768);
+        do Memory.poke(memAddress + 513, 242);
+        do Memory.poke(memAddress + 544, 128);
+        do Memory.poke(memAddress + 545, 274);
+        do Memory.poke(memAddress + 576, 128);
+        do Memory.poke(memAddress + 577, 274);
+        do Memory.poke(memAddress + 608, 8256);
+        do Memory.poke(memAddress + 609, 274);
+        do Memory.poke(memAddress + 640, 8256);
+        do Memory.poke(memAddress + 641, 274);
+        do Memory.poke(memAddress + 672, -14400);
+        do Memory.poke(memAddress + 673, 225);
+        do Memory.poke(memAddress + 704, -14400);
+        do Memory.poke(memAddress + 705, 225);
+        return;
+    }
+
+    function void draw512(int offset) {
+        var int memAddress;
+        let memAddress = 16384 + offset;
+        do Memory.poke(memAddress + 0, -4);
+        do Memory.poke(memAddress + 1, 16383);
+        do Memory.poke(memAddress + 32, -2);
+        do Memory.poke(memAddress + 33, 32767);
+        do Memory.poke(memAddress + 64, -1);
+        do Memory.poke(memAddress + 65, -1);
+        do Memory.poke(memAddress + 96, -1);
+        do Memory.poke(memAddress + 97, -1);
+        do Memory.poke(memAddress + 128, -1);
+        do Memory.poke(memAddress + 129, -1);
+        do Memory.poke(memAddress + 160, -1);
+        do Memory.poke(memAddress + 161, -1);
+        do Memory.poke(memAddress + 192, -1);
+        do Memory.poke(memAddress + 193, -1);
+        do Memory.poke(memAddress + 224, -1);
+        do Memory.poke(memAddress + 225, -1);
+        do Memory.poke(memAddress + 256, -1);
+        do Memory.poke(memAddress + 257, -1);
+        do Memory.poke(memAddress + 288, 30783);
+        do Memory.poke(memAddress + 289, -225);
+        do Memory.poke(memAddress + 320, 30783);
+        do Memory.poke(memAddress + 321, -225);
+        do Memory.poke(memAddress + 352, 16319);
+        do Memory.poke(memAddress + 353, -273);
+        do Memory.poke(memAddress + 384, 16319);
+        do Memory.poke(memAddress + 385, -273);
+        do Memory.poke(memAddress + 416, 31807);
+        do Memory.poke(memAddress + 417, -257);
+        do Memory.poke(memAddress + 448, 31807);
+        do Memory.poke(memAddress + 449, -257);
+        do Memory.poke(memAddress + 480, 31743);
+        do Memory.poke(memAddress + 481, -193);
+        do Memory.poke(memAddress + 512, 31743);
+        do Memory.poke(memAddress + 513, -193);
+        do Memory.poke(memAddress + 544, 31743);
+        do Memory.poke(memAddress + 545, -33);
+        do Memory.poke(memAddress + 576, 31743);
+        do Memory.poke(memAddress + 577, -33);
+        do Memory.poke(memAddress + 608, 31679);
+        do Memory.poke(memAddress + 609, -17);
+        do Memory.poke(memAddress + 640, 31679);
+        do Memory.poke(memAddress + 641, -17);
+        do Memory.poke(memAddress + 672, 15487);
+        do Memory.poke(memAddress + 673, -498);
+        do Memory.poke(memAddress + 704, 15487);
+        do Memory.poke(memAddress + 705, -498);
+        do Memory.poke(memAddress + 736, -1);
+        do Memory.poke(memAddress + 737, -1);
+        do Memory.poke(memAddress + 768, -1);
+        do Memory.poke(memAddress + 769, -1);
+        do Memory.poke(memAddress + 800, -1);
+        do Memory.poke(memAddress + 801, -1);
+        do Memory.poke(memAddress + 832, -1);
+        do Memory.poke(memAddress + 833, -1);
+        do Memory.poke(memAddress + 864, -1);
+        do Memory.poke(memAddress + 865, -1);
+        do Memory.poke(memAddress + 896, -1);
+        do Memory.poke(memAddress + 897, -1);
+        do Memory.poke(memAddress + 928, -1);
+        do Memory.poke(memAddress + 929, -1);
+        do Memory.poke(memAddress + 960, -2);
+        do Memory.poke(memAddress + 961, 32767);
+        do Memory.poke(memAddress + 992, -4);
+        do Memory.poke(memAddress + 993, 16383);
+        return;
+    }
+
+    function void draw1024(int offset) {
+        var int memAddress;
+        let memAddress = 16384 + offset;
+        do Memory.poke(memAddress + 0, -4);
+        do Memory.poke(memAddress + 1, 16383);
+        do Memory.poke(memAddress + 32, -2);
+        do Memory.poke(memAddress + 33, 32767);
+        do Memory.poke(memAddress + 64, -1);
+        do Memory.poke(memAddress + 65, -1);
+        do Memory.poke(memAddress + 96, -1);
+        do Memory.poke(memAddress + 97, -1);
+        do Memory.poke(memAddress + 128, -1);
+        do Memory.poke(memAddress + 129, -1);
+        do Memory.poke(memAddress + 160, -1);
+        do Memory.poke(memAddress + 161, -1);
+        do Memory.poke(memAddress + 192, -1);
+        do Memory.poke(memAddress + 193, -1);
+        do Memory.poke(memAddress + 224, -1);
+        do Memory.poke(memAddress + 225, -1);
+        do Memory.poke(memAddress + 256, -1);
+        do Memory.poke(memAddress + 257, -1);
+        do Memory.poke(memAddress + 288, -14369);
+        do Memory.poke(memAddress + 289, -2077);
+        do Memory.poke(memAddress + 320, -14369);
+        do Memory.poke(memAddress + 321, -2077);
+        do Memory.poke(memAddress + 352, -17457);
+        do Memory.poke(memAddress + 353, -3107);
+        do Memory.poke(memAddress + 384, -17457);
+        do Memory.poke(memAddress + 385, -3107);
+        do Memory.poke(memAddress + 416, -25633);
+        do Memory.poke(memAddress + 417, -2593);
+        do Memory.poke(memAddress + 448, -25633);
+        do Memory.poke(memAddress + 449, -2593);
+        do Memory.poke(memAddress + 480, -21537);
+        do Memory.poke(memAddress + 481, -2329);
+        do Memory.poke(memAddress + 512, -21537);
+        do Memory.poke(memAddress + 513, -2329);
+        do Memory.poke(memAddress + 544, -19489);
+        do Memory.poke(memAddress + 545, -7941);
+        do Memory.poke(memAddress + 576, -19489);
+        do Memory.poke(memAddress + 577, -7941);
+        do Memory.poke(memAddress + 608, -17441);
+        do Memory.poke(memAddress + 609, -2051);
+        do Memory.poke(memAddress + 640, -17441);
+        do Memory.poke(memAddress + 641, -2051);
+        do Memory.poke(memAddress + 672, -14449);
+        do Memory.poke(memAddress + 673, -2111);
+        do Memory.poke(memAddress + 704, -14449);
+        do Memory.poke(memAddress + 705, -2111);
+        do Memory.poke(memAddress + 736, -1);
+        do Memory.poke(memAddress + 737, -1);
+        do Memory.poke(memAddress + 768, -1);
+        do Memory.poke(memAddress + 769, -1);
+        do Memory.poke(memAddress + 800, -1);
+        do Memory.poke(memAddress + 801, -1);
+        do Memory.poke(memAddress + 832, -1);
+        do Memory.poke(memAddress + 833, -1);
+        do Memory.poke(memAddress + 864, -1);
+        do Memory.poke(memAddress + 865, -1);
+        do Memory.poke(memAddress + 896, -1);
+        do Memory.poke(memAddress + 897, -1);
+        do Memory.poke(memAddress + 928, -1);
+        do Memory.poke(memAddress + 929, -1);
+        do Memory.poke(memAddress + 960, -2);
+        do Memory.poke(memAddress + 961, 32767);
+        do Memory.poke(memAddress + 992, -4);
+        do Memory.poke(memAddress + 993, 16383);
+        return;
+    }
+
+    function void draw2048(int offset) {
+        var int memAddress;
+        let memAddress = 16384 + offset;
+        do Memory.poke(memAddress + 0, -4);
+        do Memory.poke(memAddress + 1, 16383);
+        do Memory.poke(memAddress + 32, -2);
+        do Memory.poke(memAddress + 33, 32767);
+        do Memory.poke(memAddress + 64, -1);
+        do Memory.poke(memAddress + 65, -1);
+        do Memory.poke(memAddress + 96, -1);
+        do Memory.poke(memAddress + 97, -1);
+        do Memory.poke(memAddress + 128, -1);
+        do Memory.poke(memAddress + 129, -1);
+        do Memory.poke(memAddress + 160, -1);
+        do Memory.poke(memAddress + 161, -1);
+        do Memory.poke(memAddress + 192, -1);
+        do Memory.poke(memAddress + 193, -1);
+        do Memory.poke(memAddress + 224, -1);
+        do Memory.poke(memAddress + 225, -1);
+        do Memory.poke(memAddress + 256, -1);
+        do Memory.poke(memAddress + 257, -1);
+        do Memory.poke(memAddress + 288, -14449);
+        do Memory.poke(memAddress + 289, -3601);
+        do Memory.poke(memAddress + 320, -14449);
+        do Memory.poke(memAddress + 321, -3601);
+        do Memory.poke(memAddress + 352, -17545);
+        do Memory.poke(memAddress + 353, -4377);
+        do Memory.poke(memAddress + 384, -17545);
+        do Memory.poke(memAddress + 385, -4377);
+        do Memory.poke(memAddress + 416, -25729);
+        do Memory.poke(memAddress + 417, -4373);
+        do Memory.poke(memAddress + 448, -25729);
+        do Memory.poke(memAddress + 449, -4373);
+        do Memory.poke(memAddress + 480, -21601);
+        do Memory.poke(memAddress + 481, -3603);
+        do Memory.poke(memAddress + 512, -21601);
+        do Memory.poke(memAddress + 513, -3603);
+        do Memory.poke(memAddress + 544, -19473);
+        do Memory.poke(memAddress + 545, -4415);
+        do Memory.poke(memAddress + 576, -19473);
+        do Memory.poke(memAddress + 577, -4415);
+        do Memory.poke(memAddress + 608, -17417);
+        do Memory.poke(memAddress + 609, -4369);
+        do Memory.poke(memAddress + 640, -17417);
+        do Memory.poke(memAddress + 641, -4369);
+        do Memory.poke(memAddress + 672, -14585);
+        do Memory.poke(memAddress + 673, -3601);
+        do Memory.poke(memAddress + 704, -14585);
+        do Memory.poke(memAddress + 705, -3601);
+        do Memory.poke(memAddress + 736, -1);
+        do Memory.poke(memAddress + 737, -1);
+        do Memory.poke(memAddress + 768, -1);
+        do Memory.poke(memAddress + 769, -1);
+        do Memory.poke(memAddress + 800, -1);
+        do Memory.poke(memAddress + 801, -1);
+        do Memory.poke(memAddress + 832, -1);
+        do Memory.poke(memAddress + 833, -1);
+        do Memory.poke(memAddress + 864, -1);
+        do Memory.poke(memAddress + 865, -1);
+        do Memory.poke(memAddress + 896, -1);
+        do Memory.poke(memAddress + 897, -1);
+        do Memory.poke(memAddress + 928, -1);
+        do Memory.poke(memAddress + 929, -1);
+        do Memory.poke(memAddress + 960, -2);
+        do Memory.poke(memAddress + 961, 32767);
+        do Memory.poke(memAddress + 992, -4);
+        do Memory.poke(memAddress + 993, 16383);
+        return;
+    }
+
+}

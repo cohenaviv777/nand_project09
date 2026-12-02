@@ -1,0 +1,171 @@
+class GameController {
+    field Board board;
+    field Renderer renderer;
+    field int size;
+    field int seed;
+    field boolean keepPlaying;
+    field boolean running;
+
+    constructor GameController new() {
+        let size = 4;
+        let renderer = Renderer.new(size);
+        let board = null;
+        let seed = 1;
+        let keepPlaying = false;
+        let running = true;
+        return this;
+    }
+
+    method void dispose() {
+        if (~(board = null)) {
+            do board.dispose();
+        }
+        do renderer.dispose();
+        do Memory.deAlloc(this);
+        return;
+    }
+
+    method void waitForRelease() {
+        while (~(Keyboard.keyPressed() = 0)) {
+            do Sys.wait(10);
+        }
+        return;
+    }
+
+    method int waitForStartSeed() {
+        var int counter;
+        do renderer.drawStartScreen();
+        let counter = 1;
+        while (Keyboard.keyPressed() = 0) {
+            let counter = (counter + 1) & 32767;
+            if (counter = 0) {
+                let counter = 1;
+            }
+            do Sys.wait(5);
+        }
+        do waitForRelease();
+        return counter;
+    }
+
+    method void startNewGame() {
+        if (~(board = null)) {
+            do board.dispose();
+        }
+        let board = Board.new(size, seed);
+        let keepPlaying = false;
+        do renderer.drawFullGame(board);
+        return;
+    }
+
+    method void handleWin() {
+        var char key;
+        var boolean decided;
+
+        do renderer.drawWinMessage();
+        let decided = false;
+        while (~decided) {
+            let key = Keyboard.keyPressed();
+            if ((key = 67) | (key = 99)) {
+                do waitForRelease();
+                let keepPlaying = true;
+                do renderer.drawFullGame(board);
+                let decided = true;
+            }
+            if ((key = 82) | (key = 114)) {
+                do waitForRelease();
+                do startNewGame();
+                let decided = true;
+            }
+            if ((key = 81) | (key = 113)) {
+                do waitForRelease();
+                let running = false;
+                let decided = true;
+            }
+            do Sys.wait(15);
+        }
+        return;
+    }
+
+    method void handleGameOver() {
+        var char key;
+        var boolean decided;
+
+        do renderer.drawGameOver(board.getScore());
+        let decided = false;
+        while (~decided) {
+            let key = Keyboard.keyPressed();
+            if ((key = 82) | (key = 114)) {
+                do waitForRelease();
+                do startNewGame();
+                let decided = true;
+            }
+            if ((key = 81) | (key = 113)) {
+                do waitForRelease();
+                let running = false;
+                let decided = true;
+            }
+            do Sys.wait(15);
+        }
+        return;
+    }
+
+    method void run() {
+        var char key;
+        var int dir;
+        var boolean moved;
+
+        let seed = waitForStartSeed();
+        do startNewGame();
+
+        while (running) {
+            let key = Keyboard.keyPressed();
+            if (~(key = 0)) {
+                do waitForRelease();
+                let seed = (seed + 17) & 32767;
+                let moved = false;
+                let dir = -1;
+
+                if (key = 131) { let dir = 0; }
+                if (key = 133) { let dir = 1; }
+                if (key = 130) { let dir = 2; }
+                if (key = 132) { let dir = 3; }
+
+                if (~(dir = -1)) {
+                    let moved = board.move(dir);
+                }
+
+                if (moved) {
+                    do renderer.drawBoard(board);
+                    do renderer.updateHud(board);
+                    if ((~(keepPlaying)) & (board.isWin())) {
+                        do handleWin();
+                    }
+                    else {
+                        if (~(board.canMove())) {
+                            do handleGameOver();
+                        }
+                    }
+                }
+                else {
+                    if ((key = 85) | (key = 117)) {
+                        if (board.Undo()) {
+                            do renderer.drawBoard(board);
+                            do renderer.updateHud(board);
+                        }
+                    }
+                    if ((key = 87) | (key = 119)) {
+                        do handleWin();
+                    }
+                    if ((key = 82) | (key = 114)) {
+                        do startNewGame();
+                    }
+                    if ((key = 81) | (key = 113)) {
+                        let running = false;
+                    }
+                }
+            }
+            do Sys.wait(15);
+        }
+        return;
+    }
+}

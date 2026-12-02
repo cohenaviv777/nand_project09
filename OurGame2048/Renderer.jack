@@ -1,0 +1,184 @@
+class Renderer {
+    field int size;
+    field int boardX;
+    field int boardY;
+    field int cellW;
+    field int cellH;
+    constructor Renderer new(int boardSize) {
+        let size = boardSize;
+        let boardX = 16;
+        let boardY = 11;
+        let cellW = 64;
+        let cellH = 55;
+        return this;
+    }
+    method void dispose() {
+        do Memory.deAlloc(this);
+        return;
+    }
+
+    method void drawFrame() {
+        var int i, rightX, bottomY, x, y;
+        let rightX = boardX + (size * cellW);
+        let bottomY = boardY + (size * cellH);
+        do Screen.setColor(true);
+
+        let i = 0;
+        while (i < (size + 1)) {
+            let x = boardX + (i * cellW);
+            let y = boardY + (i * cellH);
+            if (i = size) {
+                let x = rightX;
+                let y = bottomY;
+            }
+            do Screen.drawLine(x, boardY, x, bottomY);
+            do Screen.drawLine(boardX, y, rightX, y);
+            let i = i + 1;
+        }
+        return;
+    }
+
+     
+
+     method void drawTile(int r, int c, Tile tile) {
+        var int x1, y1, x2, y2, val, offset, textRow, textCol;
+        let x1 = boardX + (c * cellW);
+        let y1 = boardY + (r * cellH);
+        let x2 = (x1 + cellW) - 1;
+        let y2 = (y1 + cellH) - 1;
+        do Screen.setColor(false);
+        do Screen.drawRectangle(x1 + 1, y1 + 1, x2 - 1, y2 - 1);
+        let val = tile.getValue();
+        if (val = 0) {
+            return;
+        }
+
+        do Screen.setColor(true);
+        do Screen.drawRectangle(x1 + 3, y1 + 3, x2 - 3, y2 - 3);
+        do Screen.setColor(false);
+        do Screen.drawRectangle(x1 + 5, y1 + 5, x2 - 5, y2 - 5);
+
+        if (val < 2049) {
+            let offset = ((y1 + 11) * 32) + ((x1 + 16) / 16);
+            do TileSprites.drawValue(offset, val);
+        }
+        else {
+            let textRow = (r * 5) + 3;
+            let textCol = (c * 8) + 4;
+            do Output.moveCursor(textRow, textCol);
+            do Output.printInt(val);
+        }
+        return;
+    }
+
+    method void drawBoard(Board board) {
+        var int r, c;
+        var Tile tile;
+        let r = 0;
+        while (r < size) {
+            let c = 0;
+            while (c < size) {
+                let tile = board.getCell(r, c);
+                do drawTile(r, c, tile);
+                let c = c + 1;
+            }
+            let r = r + 1;
+        }
+        return;
+    }
+
+        method void drawStaticHud() {
+        do Output.moveCursor(2, 38);
+        do Output.printString("=== 2048 ===");
+        do Output.moveCursor(5, 38);
+        do Output.printString("Score:");
+        do Output.moveCursor(7, 38);
+        do Output.printString("Undo:");
+
+        do Output.moveCursor(11, 38);
+        do Output.printString("Controls:");
+        do Output.moveCursor(13, 38);
+        do Output.printString("Arrows : Move");
+        do Output.moveCursor(14, 38);
+        do Output.printString("U      : Undo");
+        do Output.moveCursor(15, 38);
+        do Output.printString("R      : Restart");
+        do Output.moveCursor(16, 38);
+        do Output.printString("Q      : Quit");
+        return;
+    }
+
+    method void updateHud(Board board) {
+        do Output.moveCursor(5, 45);
+        do Output.printString("        ");
+        do Output.moveCursor(5, 45);
+        do Output.printInt(board.getScore());
+
+        do Output.moveCursor(7, 45);
+        if (board.canUndo()) {
+            do Output.printString("READY");
+        }
+        else {
+            do Output.printString("USED ");
+        }
+        return;
+    }
+
+    method void drawFullGame(Board board) {
+        do Screen.clearScreen();
+        do drawFrame();
+        do drawStaticHud();
+        do drawBoard(board);
+        do updateHud(board);
+        return;
+    }
+
+    method void drawStartScreen() {
+        do Screen.clearScreen();
+        do Screen.setColor(true);
+        do Screen.drawRectangle(110, 50, 402, 200);
+        do Screen.setColor(false);
+        do Screen.drawRectangle(114, 54, 398, 196);
+
+        do Output.moveCursor(7, 29);
+        do Output.printString("2048");
+        do Output.moveCursor(10, 19);
+        do Output.printString("Join tiles to reach 2048!");
+        do Output.moveCursor(13, 18);
+        do Output.printString("Press any key to start...");
+        return;
+    }
+
+    method void drawWinMessage() {
+        do Screen.setColor(true);
+        do Screen.drawRectangle(128, 77, 383, 175);
+        do Screen.setColor(false);
+        do Screen.drawRectangle(132, 81, 379, 171);
+
+        do Screen.setColor(true);
+        do Screen.drawCircle(150, 104, 6);
+        do Screen.drawCircle(361, 104, 6);
+
+        do Output.moveCursor(9, 23);
+        do Output.printString("YOU REACHED 2048!");
+        do Output.moveCursor(12, 18);
+        do Output.printString("C:Continue  R:Restart  Q:Quit");
+        return;
+    }
+
+    method void drawGameOver(int finalScore) {
+        do Screen.setColor(true);
+        do Screen.drawRectangle(128, 77, 383, 175);
+        do Screen.setColor(false);
+        do Screen.drawRectangle(132, 81, 379, 171);
+
+        do Output.moveCursor(9, 27);
+        do Output.printString("GAME OVER");
+        do Output.moveCursor(11, 24);
+        do Output.printString("Score: ");
+        do Output.printInt(finalScore);
+        do Output.moveCursor(13, 21);
+        do Output.printString("R: Restart   Q: Quit");
+        return;
+    }
+}

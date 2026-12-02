@@ -53,6 +53,11 @@ class Board{
         let tile = grid[(size * r) + c];
         return tile;
     }
+    method Tile getPrevCell(int r, int c){
+        var Tile tile;
+        let tile = prev_grid[(size * r) + c];
+        return tile;
+    }
     method int getScore(){
         return score;
     }
