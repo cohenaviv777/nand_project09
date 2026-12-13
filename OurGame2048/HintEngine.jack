@@ -1,4 +1,14 @@
+/**
+ * Suggests the best next move. It tries each of the four moves on a copy
+ * of the board and gives every result a score, using a simple heuristic.
+ */
 class HintEngine {
+    /**
+     * Returns a score for a board position (higher is better). It rewards
+     * empty cells, having the largest tile in a corner and a large maximum
+     * tile, and it penalizes big differences between neighboring tiles
+     * and a large smallest tile.
+     */
     function int evaluate(Board board) {
         var int r, c, size, val, neighborVal;
         var int emptyCount, maxVal, minVal, smoothPenalty, cornerBonus, total;
@@ -65,6 +75,11 @@ class HintEngine {
         return total;
     }
 
+    /**
+     * Returns the direction (0 = up, 1 = down, 2 = left, 3 = right) of the
+     * move with the best evaluate() score, or -1 if no move is possible.
+     * Each move is tried on a clone of the board, so the real board is not changed.
+     */
     function int suggestMove(Board board) {
         var int dir, bestDir, bestScore, score;
         var Board sim;

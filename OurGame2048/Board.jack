@@ -1,18 +1,32 @@
+/**
+ * The 2048 game board: the game logic, with no drawing and no keyboard input.
+ * Holds size x size tiles in a one-dimensional array, where the cell in
+ * row r and column c is at index (r * size) + c.
+ * Handles moving and merging tiles in four directions, adding random tiles,
+ * keeping the score, detecting a win (a 2048 tile), detecting the end of the
+ * game (no legal moves), and a one-step undo of the last move.
+ * Directions: 0 = up, 1 = down, 2 = left, 3 = right.
+ */
 class Board{
-    field int size;
-    field Array grid;
-    field Array prev_grid;
-    field int score;
-    field int prev_score;
-    field boolean can_undo;
-    field boolean has_won;
-    field Random rng;
-    field Array temp_line;
-    field Array temp_vals;
-    field Array temp_old_vals;
-    field Array temp_empty;
+    field int size;   // number of rows and columns
+    field Array grid;   // the current tiles (Tile objects)
+    field Array prev_grid;   // the tiles before the last move, for undo
+    field int score;   // the current score
+    field int prev_score;   // the score before the last move, for undo
+    field boolean can_undo;   // true if there is a move that can be undone
+    field boolean has_won;   // true once a 2048 tile was created
+    field Random rng;   // random generator for new tiles
+    field Array temp_line;   // the tiles of one row/column, used by move()
+    field Array temp_vals;   // the non-empty values of a line, used by slideLine()
+    field Array temp_old_vals;   // the values before a move, used by move()
+    field Array temp_empty;   // indices of the empty cells, used by spawnTile()
 
 
+    /**
+     * Constructs a new board of board_size x board_size empty tiles,
+     * with a random generator that starts from seed, and places the
+     * two starting tiles. board_size must be at least 2.
+     */
     constructor Board new (int board_size, int seed){
         var int i;
         if (board_size < 2) {
@@ -42,6 +56,7 @@ class Board{
         return this;
     }
 
+    /** Frees the board, all its tiles, arrays and its random generator. */
     method void dispose(){
         var int i;
         var Tile perm;
@@ -63,16 +78,23 @@ class Board{
         do Memory.deAlloc(this);
         return;
     }
+    /** Returns the tile in row r and column c. */
     method Tile getCell(int r, int c){
         var Tile tile;
         let tile = grid[(size * r) + c];
         return tile;
     }
+    /** Returns the tile in row r and column c as it was before the last move. */
     method Tile getPrevCell(int r, int c){
         var Tile tile;
         let tile = prev_grid[(size * r) + c];
         return tile;
     }
+    /**
+     * Returns a new board with the same tile values as this board.
+     * Used by the hint engine to try moves without changing the real board.
+     * The caller must dispose the copy.
+     */
     method Board clone() {
         var Board copy;
         var int i, total_cells;
@@ -89,18 +111,23 @@ class Board{
         }
         return copy;
     }
+    /** Returns the current score. */
     method int getScore(){
         return score;
     }
+    /** Returns the number of rows (and columns) of the board. */
     method int getSize(){
         return size;
     }
+    /** Returns true if a 2048 tile was created in this game. */
     method boolean isWin(){
         return has_won;
     }
+    /** Returns true if the last move can be undone. */
     method boolean canUndo(){
         return can_undo;
     }
+    /** Saves the current tile values and score, so they can be restored by Undo(). */
     method void saveBackup() {
         var int i, total_cells;
         var Tile tile, prev_tile;
@@ -116,12 +143,18 @@ class Board{
         return;
     }
 
+    /** Sets the value of the tile in row r and column c to val. */
     method void setCell(int r, int c, int val){
         var Tile tile;
         let tile = grid[(size * r) + c];
         do tile.setValue(val);
         return;
     }
+    /**
+     * Restores the tiles and the score from before the last move.
+     * Only one step back is possible. Returns true if the undo was done,
+     * or false if there was nothing to undo.
+     */
     method boolean Undo(){
         var int i;
         var Tile tile, prev_tile;
@@ -142,6 +175,10 @@ class Board{
         }
     }
 
+    /**
+     * Places a new tile in a random empty cell: 4 with probability 1/10,
+     * otherwise 2 (as in the original game). Does nothing if the board is full.
+     */
     method void spawnTile(){
         var int i, total_cells, empty_count, pick, chance;
         var Tile tile;
@@ -171,6 +208,11 @@ class Board{
         }
         return;
     }
+    /**
+     * Returns true if any move is possible: there is an empty cell,
+     * or two neighboring tiles (in a row or a column) have the same value.
+     * Returns false when the game is over.
+     */
     method boolean canMove() {
         var int r, c, val;
         var Tile curr, neighbor;
@@ -207,6 +249,14 @@ class Board{
 
 
 
+    /**
+     * Slides and merges one line of tiles toward index 0 of the line.
+     * First collects the non-empty values in order, then writes them back from
+     * the start of the line, merging each pair of equal neighbors once
+     * (so 2,2,4 becomes 4,4 and not 8). Each merge adds the new value to the
+     * score, and a 2048 tile marks the game as won. The rest of the line is
+     * cleared. Returns true if any tile in the line changed.
+     */
     method boolean slideLine(Array line) {
         var int i, count, read, write, oldVal, newVal;
         var boolean moved;
@@ -257,6 +307,13 @@ class Board{
         return moved;
     }
 
+    /**
+     * Performs a move in direction dir (0 = up, 1 = down, 2 = left, 3 = right).
+     * Each row or column is copied into temp_line in the order that makes the
+     * tiles slide toward index 0, and then passed to slideLine().
+     * If anything moved, saves the previous state for undo and adds a new
+     * random tile. Returns true if the board changed.
+     */
     method boolean move(int dir) {
         var int i, j, old_score;
         var boolean moved, lineMoved;

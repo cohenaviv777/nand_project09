@@ -1,4 +1,11 @@
+/** Shows the pause/help window on top of the game, and restores the game screen when it closes. */
 class ScreenOverlay {
+    /**
+     * Saves the screen area under the window (by reading the screen memory
+     * with Memory.peek), draws the help window, waits for a key, and then
+     * writes the saved area back with Memory.poke, so the game does not need
+     * to be redrawn.
+     */
     function void showPauseHelp() {
         var Array backup;
         var int wordStart, wordCount, yStart, height;

@@ -7,8 +7,8 @@
  */
 
 class Tile {
-    field int value;
-    field boolean merged;
+    field int value;   // the tile's number: 0 (empty), 2, 4, 8, ...
+    field boolean merged;   // true if this tile merged during the current move
 
 
     /** Constructs a new empty tile that has not merged. */

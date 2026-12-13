@@ -1,4 +1,13 @@
+/**
+ * Bitmaps of the tile numbers, drawn directly into the screen memory with
+ * Memory.poke, which is much faster than drawing them pixel by pixel.
+ */
 class TileSprites {
+    /**
+     * Draws the bitmap of the number val (2 to 2048) at the given screen
+     * offset (the screen-memory word of the bitmap's top-left corner).
+     * Each bitmap is 32 x 32 pixels. Does nothing for other values.
+     */
     function void drawValue(int offset, int val) {
         if (val = 2) { do TileSprites.draw2(offset); return; }
         if (val = 4) { do TileSprites.draw4(offset); return; }
@@ -14,6 +23,7 @@ class TileSprites {
         return;
     }
 
+    /** Draws the bitmap of the number 2, writing it directly to the screen memory. */
     function void draw2(int offset) {
         var int memAddress;
         let memAddress = 16384 + offset;
@@ -42,6 +52,7 @@ class TileSprites {
         return;
     }
 
+    /** Draws the bitmap of the number 4, writing it directly to the screen memory. */
     function void draw4(int offset) {
         var int memAddress;
         let memAddress = 16384 + offset;
@@ -70,6 +81,7 @@ class TileSprites {
         return;
     }
 
+    /** Draws the bitmap of the number 8, writing it directly to the screen memory. */
     function void draw8(int offset) {
         var int memAddress;
         let memAddress = 16384 + offset;
@@ -104,6 +116,7 @@ class TileSprites {
         return;
     }
 
+    /** Draws the bitmap of the number 16, writing it directly to the screen memory. */
     function void draw16(int offset) {
         var int memAddress;
         let memAddress = 16384 + offset;
@@ -138,6 +151,7 @@ class TileSprites {
         return;
     }
 
+    /** Draws the bitmap of the number 32, writing it directly to the screen memory. */
     function void draw32(int offset) {
         var int memAddress;
         let memAddress = 16384 + offset;
@@ -172,6 +186,7 @@ class TileSprites {
         return;
     }
 
+    /** Draws the bitmap of the number 64, writing it directly to the screen memory. */
     function void draw64(int offset) {
         var int memAddress;
         let memAddress = 16384 + offset;
@@ -206,6 +221,7 @@ class TileSprites {
         return;
     }
 
+    /** Draws the bitmap of the number 128, writing it directly to the screen memory. */
     function void draw128(int offset) {
         var int memAddress;
         let memAddress = 16384 + offset;
@@ -240,6 +256,7 @@ class TileSprites {
         return;
     }
 
+    /** Draws the bitmap of the number 256, writing it directly to the screen memory. */
     function void draw256(int offset) {
         var int memAddress;
         let memAddress = 16384 + offset;
@@ -274,6 +291,7 @@ class TileSprites {
         return;
     }
 
+    /** Draws the bitmap of the number 512, writing it directly to the screen memory. */
     function void draw512(int offset) {
         var int memAddress;
         let memAddress = 16384 + offset;
@@ -344,6 +362,7 @@ class TileSprites {
         return;
     }
 
+    /** Draws the bitmap of the number 1024, writing it directly to the screen memory. */
     function void draw1024(int offset) {
         var int memAddress;
         let memAddress = 16384 + offset;
@@ -414,6 +433,7 @@ class TileSprites {
         return;
     }
 
+    /** Draws the bitmap of the number 2048, writing it directly to the screen memory. */
     function void draw2048(int offset) {
         var int memAddress;
         let memAddress = 16384 + offset;

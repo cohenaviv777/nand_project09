@@ -6,7 +6,7 @@
  * Different seeds produce different sequences.
  */
 class Random{
-    field int seed;
+    field int seed;   // the current state of the sequence
 
     /** Constructs a new generator that starts from initSeed. */
     constructor Random init(int initSeed){

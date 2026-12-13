@@ -1,4 +1,6 @@
+/** The entry point of the 2048 game. */
 class Main {
+    /** Creates the game controller, runs the game, and shows a goodbye message when the player quits. */
     function void main() {
         var GameController game;
         let game = GameController.new();

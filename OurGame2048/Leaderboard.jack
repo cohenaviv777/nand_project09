@@ -1,10 +1,15 @@
+/**
+ * A table of the 5 best scores, with the player names, sorted from the
+ * highest score to the lowest. Also counts how many games were played.
+ */
 class Leaderboard {
-    static int gamesPlayed;
-    field int capacity;
-    field int count;
-    field Array names;
-    field Array scores;
+    static int gamesPlayed;   // number of games played since the program started
+    field int capacity;   // maximum number of entries in the table
+    field int count;   // current number of entries
+    field Array names;   // the player names (String objects)
+    field Array scores;   // the scores, in the same order as names
 
+    /** Constructs a new empty leaderboard with room for 5 entries. */
     constructor Leaderboard new() {
         var int i;
         let capacity = 5;
@@ -21,6 +26,7 @@ class Leaderboard {
         return this;
     }
 
+    /** Frees all the stored names, the arrays and this leaderboard. */
     method void dispose() {
         var int i;
         var String s;
@@ -38,6 +44,10 @@ class Leaderboard {
         return;
     }
 
+    /**
+     * Returns true if score should enter the table: it is positive, and
+     * either the table is not full or score is higher than the lowest entry.
+     */
     method boolean qualifies(int score) {
         if (score < 1) {
             return false;
@@ -48,6 +58,11 @@ class Leaderboard {
         return score > scores[capacity - 1];
     }
 
+    /**
+     * Returns a cleaned copy of a typed name: up to 8 characters, in capital
+     * letters, without spaces at the start or the end.
+     * If nothing is left, returns "PLAYER". The caller owns the new string.
+     */
     method String normalizeName(String raw) {
         var String clean;
         var int i, len;
@@ -84,6 +99,10 @@ class Leaderboard {
         return clean;
     }
 
+    /**
+     * Inserts name and score into the table in the right place, so the
+     * table stays sorted. If the table is full, the lowest entry is removed.
+     */
     method void insertEntry(String name, int score) {
         var int pos, j;
         var String dropped;
@@ -111,6 +130,10 @@ class Leaderboard {
         return;
     }
 
+    /**
+     * Records the score of a finished game. If the score qualifies,
+     * asks the player for a name and adds it to the table.
+     */
     method void recordScore(int score) {
         var String raw, clean;
         let gamesPlayed = gamesPlayed + 1;
@@ -142,6 +165,7 @@ class Leaderboard {
         return;
     }
 
+    /** Shows the leaderboard and the number of games played, and waits for a key. */
     method void show() {
         var int i, pad;
         var String nameStr, numStr;

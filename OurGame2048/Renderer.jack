@@ -1,17 +1,26 @@
+/**
+ * Draws everything that appears on the screen: the board, the tiles, the
+ * side panel (score, undo, hint and controls) and the menu and message
+ * screens. It contains no game logic.
+ */
 class Renderer {
-    field int size;
-    field int boardX;
-    field int boardY;
-    field int cellW;
-    field int cellH;
-    field String strReady;
-    field String strUsed;
-    field String strUp;
-    field String strDown;
-    field String strLeft;
-    field String strRight;
-    field String strNone;
+    field int size;   // number of rows and columns of the board
+    field int boardX;   // x of the board's top-left corner, in pixels
+    field int boardY;   // y of the board's top-left corner, in pixels
+    field int cellW;   // width of one cell, in pixels
+    field int cellH;   // height of one cell, in pixels
+    field String strReady;   // text shown when undo is available
+    field String strUsed;   // text shown when undo is not available
+    field String strUp;   // hint text for direction 0
+    field String strDown;   // hint text for direction 1
+    field String strLeft;   // hint text for direction 2
+    field String strRight;   // hint text for direction 3
+    field String strNone;   // hint text when no move is possible
 
+    /**
+     * Constructs a renderer for a boardSize x boardSize board and creates the
+     * fixed strings once, so they are not created again on every redraw.
+     */
     constructor Renderer new(int boardSize) {
         let size = boardSize;
         let boardX = 16;
@@ -27,6 +36,7 @@ class Renderer {
         let strNone = "NONE ";
         return this;
     }
+    /** Frees the fixed strings and this renderer. */
     method void dispose() {
         do strReady.dispose();
         do strUsed.dispose();
@@ -39,6 +49,53 @@ class Renderer {
         return;
     }
 
+    /**
+     * Draws a black border inside the cell: a black rectangle inset by
+     * "outer" pixels, then clears its inside from "inner" pixels,
+     * so the border is (inner - outer) pixels thick.
+     */
+    method void drawBorder(int x1, int y1, int x2, int y2, int outer, int inner) {
+        do Screen.setColor(true);
+        do Screen.drawRectangle(x1 + outer, y1 + outer, x2 - outer, y2 - outer);
+        do Screen.setColor(false);
+        do Screen.drawRectangle(x1 + inner, y1 + inner, x2 - inner, y2 - inner);
+        return;
+    }
+
+    /**
+     * Draws a frame that depends on the tile's value:
+     * 2 - thin border, 4 - thick border, 8 - double border,
+     * 16 to 64 - border with corner squares, 128 and up - heavy border
+     * with corner squares. Stays outside the area of the number sprite.
+     */
+    method void drawTileFrame(int x1, int y1, int x2, int y2, int val) {
+        if (val = 2) {
+            do drawBorder(x1, y1, x2, y2, 3, 4);
+            return;
+        }
+        if (val = 4) {
+            do drawBorder(x1, y1, x2, y2, 3, 7);
+            return;
+        }
+        if (val = 8) {
+            do drawBorder(x1, y1, x2, y2, 3, 5);
+            do drawBorder(x1, y1, x2, y2, 7, 9);
+            return;
+        }
+        if (val < 128) {
+            do drawBorder(x1, y1, x2, y2, 3, 5);
+        } else {
+            do drawBorder(x1, y1, x2, y2, 3, 7);
+        }
+        do Screen.setColor(true);
+        do Screen.drawRectangle(x1 + 8, y1 + 8, x1 + 12, y1 + 12);
+        do Screen.drawRectangle(x2 - 12, y1 + 8, x2 - 8, y1 + 12);
+        do Screen.drawRectangle(x1 + 8, y2 - 12, x1 + 12, y2 - 8);
+        do Screen.drawRectangle(x2 - 12, y2 - 12, x2 - 8, y2 - 8);
+        return;
+    }
+
+    /** Draws the grid lines of the board. */
     method void drawFrame() {
         var int i, rightX, bottomY, x, y;
         let rightX = boardX + (size * cellW);
@@ -60,9 +117,12 @@ class Renderer {
         return;
     }
 
-     
-
-     method void drawTile(int r, int c, Tile tile) {
+    /**
+     * Draws the tile in row r and column c: clears the cell, and if the tile
+     * is not empty draws its frame and its number. Numbers up to 2048 are
+     * drawn as bitmaps (TileSprites), and larger numbers as text.
+     */
+    method void drawTile(int r, int c, Tile tile) {
         var int x1, y1, x2, y2, val, offset, textRow, textCol;
         let x1 = boardX + (c * cellW);
         let y1 = boardY + (r * cellH);
@@ -75,10 +135,7 @@ class Renderer {
             return;
         }
 
-        do Screen.setColor(true);
-        do Screen.drawRectangle(x1 + 3, y1 + 3, x2 - 3, y2 - 3);
-        do Screen.setColor(false);
-        do Screen.drawRectangle(x1 + 5, y1 + 5, x2 - 5, y2 - 5);
+        do drawTileFrame(x1, y1, x2, y2, val);
 
         if (val < 2049) {
             let offset = ((y1 + 11) * 32) + ((x1 + 16) / 16);
@@ -93,6 +150,7 @@ class Renderer {
         return;
     }
 
+    /** Draws all the tiles of the board. */
     method void drawBoard(Board board) {
         var int r, c;
         var Tile tile;
@@ -109,7 +167,8 @@ class Renderer {
         return;
     }
 
-        method void drawStaticHud() {
+    /** Draws the parts of the side panel that do not change: the title, the labels and the list of controls. */
+    method void drawStaticHud() {
         do Output.moveCursor(2, 38);
         do Output.printString("=== 2048 ===");
         do Output.moveCursor(5, 38);
@@ -138,6 +197,7 @@ class Renderer {
         return;
     }
 
+    /** Prints n spaces at the cursor position, to erase old text. */
     method void printSpaces(int n) {
         var int i;
         let i = 0;
@@ -148,6 +208,7 @@ class Renderer {
         return;
     }
 
+    /** Updates the changing parts of the side panel: the score and whether undo is available, and clears the hint. */
     method void updateHud(Board board) {
         do Output.moveCursor(5, 45);
         do printSpaces(8);
@@ -167,6 +228,7 @@ class Renderer {
         return;
     }
 
+    /** Shows the suggested direction dir in the side panel (-1 means no move). */
     method void showHint(int dir) {
         do Output.moveCursor(9, 45);
         if (dir = 0) { do Output.printString(strUp); return; }
@@ -177,6 +239,7 @@ class Renderer {
         return;
     }
 
+    /** Clears the screen and draws the whole game screen: grid, side panel and tiles. */
     method void drawFullGame(Board board) {
         do Screen.clearScreen();
         do drawFrame();
@@ -186,6 +249,7 @@ class Renderer {
         return;
     }
 
+    /** Draws the main menu screen. */
     method void drawStartScreen() {
         do Screen.clearScreen();
         do Screen.setColor(true);
@@ -208,6 +272,7 @@ class Renderer {
         return;
     }
 
+    /** Draws the "YOU REACHED 2048!" window and its options on top of the board. */
     method void drawWinMessage() {
         do Screen.setColor(true);
         do Screen.drawRectangle(128, 77, 383, 175);
@@ -225,6 +290,7 @@ class Renderer {
         return;
     }
 
+    /** Draws the game over window with the final score and its options. */
     method void drawGameOver(int finalScore) {
         do Screen.setColor(true);
         do Screen.drawRectangle(128, 77, 383, 175);
