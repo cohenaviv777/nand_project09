@@ -1,4 +1,5 @@
-partner1_ID,partner2_ID
-Partner 1: FirstName LastName, email@mail.huji.ac.il
-Partner 2: FirstName LastName, email@mail.huji.ac.il
-Remarks:
+322757428,206629677
+Partner 1: Aviv Cohen, aviv.cohen9@mail.huji.ac.il
+Partner 2: Omer Ben Shem, omer.benshem@mail.huji.ac.il
+Remarks: A 2048 game. Controls: arrows - move, U - undo, H - hint, P - help, R - restart, Q - menu.
+The W key (Instant Win) is a testing shortcut that shows the win screen.
